@@ -1,0 +1,13 @@
+# Build und Schlüssel
+launcher/build/
+*.keystore
+*.idsig
+# Gerätedaten und Sicherungen (enthalten IP-Adressen und Seriennummern)
+backup_*/
+report/
+*.log
+# Eigene Konfiguration und heruntergeladene Bilder
+config/home.conf
+wallpapers/
+# macOS
+.DS_Store

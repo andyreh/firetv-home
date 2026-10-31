@@ -1,0 +1,37 @@
+# Pakete, die auf einem Fire TV Stick 4K Max (2. Gen., AFTKRT) mit Fire OS 8.1.8.5 per
+# `pm disable-user --user 0` deaktiviert wurden. Nichts wird deinstalliert. Format: Paket  # Zweck
+# Nicht auf andere Geraete uebertragen, ohne zu pruefen, dass das Paket dort existiert (scripts/debloat.sh tut das).
+
+# --- Werbung und Shopping
+com.amazon.sneakpeek                          # automatisch startende Promos
+com.amazon.shoptv.client                      # Shopping auf dem TV
+com.amazon.shoptv.firetv.client               # Live-Shopping-Kachel
+com.amazon.tv.website_launcher                # Promo-Webseiten
+com.amazon.systemnotices                      # Amazon-Promo-Hinweise
+com.amazon.privacypassservice                 # Ad-Token-Dienst
+
+# --- Tracking und Telemetrie
+com.amazon.tv.acr                             # ACR: erkennt Bildschirminhalte, auch HDMI
+com.amazon.hedwig                             # Wiedergabezeit und Engagement
+com.amazon.hybridadidservice                  # Werbe-ID
+com.amazon.wirelessmetrics.service            # WLAN-Metriken
+com.amazon.perfc                              # Performance-Telemetrie
+com.amazon.perfcollection                     # Performance-Telemetrie
+com.amazon.dp.logger                          # Logging
+com.amazon.logan                              # Logging
+com.amazon.ceviche                            # Analytics-Pipeline
+com.amazon.connectivitydiag                   # Verbindungsdiagnose-Upload
+com.amazon.neo.minerva.logcat                 # Logcat-Upload (laeuft trotz Deaktivierung weiter)
+com.amazon.device_remote_config_sync_service  # Fern-Konfiguration und Experimente (laeuft trotz Deaktivierung weiter)
+
+# --- Ueberfluessiges
+com.amazon.storm.lightning.tutorial           # Tutorial
+com.amazon.tmm.tutorial                       # Tutorial
+com.amazon.tv.releasenotes                    # Versionshinweise
+com.android.traceur                           # System-Tracing-Tool
+com.amazon.dummy.alarmclock                   # leerer Platzhalter
+com.amazon.dummy.calendar                     # leerer Platzhalter
+com.amazon.dummy.contacts                     # leerer Platzhalter
+com.amazon.dummy.gallery                      # leerer Platzhalter
+com.amazon.dummy.music                        # leerer Platzhalter
+com.amazon.dummy.settings                     # leerer Platzhalter
