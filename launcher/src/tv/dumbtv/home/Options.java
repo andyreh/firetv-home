@@ -53,10 +53,10 @@ public final class Options extends Activity {
             cfg.nextWallpaper();
             refresh();
         }));
+        list.addView(action("Hintergrundbilder ansehen und löschen", () -> startActivity(new android.content.Intent(this, Gallery.class))));
         list.addView(gap());
         list.addView(action("Apps auf der Startseite (max. 12)", this::pickHome));
-        list.addView(action("Eingänge auf der Startseite", () -> pick(Catalog.INPUTS)));
-        list.addView(action("Reihenfolge, Namen und ausgeblendete Kacheln zurücksetzen", this::reset));
+        list.addView(action("Eigene App-Namen zurücksetzen", this::reset));
         list.addView(action("Einstellungen sichern", () -> Toast.makeText(this, cfg.backup()
                 ? "Gesichert in " + cfg.backupPath() : "Sichern fehlgeschlagen", Toast.LENGTH_LONG).show()));
         list.addView(action("Einstellungen wiederherstellen", this::restore));
@@ -68,13 +68,10 @@ public final class Options extends Activity {
         TextView about = Ui.text(this, 13, Ui.FAINT, Ui.MEDIUM);
         about.setLineSpacing(0, 1.4f);
         about.setPadding(dp(16), dp(28), 0, 0);
-        about.setText("Einstellungsdatei: " + cfg.dir + "/" + Config.FILE
-                + "\nEin Hintergrundbild: genau wallpaper.jpg (oder .png) nennen und in diesen Ordner legen"
-                + "\nMehrere Hintergrundbilder: in den Unterordner " + Config.WALLPAPERS + "/ legen (beliebige Namen) und einen Bilderwechsel wählen"
-                + "\nDann Hintergrund › Bilddatei oder Adaptiv (Bildton) wählen. Es ist keine Berechtigung nötig"
+        about.setText("Hintergrundbilder: " + (cfg.dir + "/" + Config.WALLPAPERS)
                 + "\nAuf Fire OS 8 erreicht adb diesen Ordner nicht; stattdessen /sdcard/Android/media/"
-                + getPackageName() + "/ verwenden"
-                + "\nAdaptiv (Bildton) zeigt Graphit, bis ein Hintergrundbild vorhanden ist"
+                + getPackageName() + "/wallpapers/ verwenden"
+                + "\nDateinamen mit Tageszeit (morning, day, evening, night) und Thema (natur, weltall, tier, auto, stadt, kunst)"
                 + "\nKeine Internetberechtigung. Kein Tracking, keine Werbung, keine Konten.");
         list.addView(about);
 
@@ -120,11 +117,7 @@ public final class Options extends Activity {
                 value.setText(focused ? "‹  " + text + "  ›" : text);
             }
             value.setTextColor(focused ? Ui.TEXT : Ui.MUTED);
-            boolean off = (c == Config.DIM || c == Config.ROTATE || c == Config.THEME || c == Config.DRIFT)
-                    && !"image".equals(cfg.get(Config.BACKGROUND))
-                    && !"adaptive-tint".equals(cfg.get(Config.BACKGROUND))
-                    || c == Config.SWITCH && "off".equals(cfg.get(Config.INPUTS));
-            row.setAlpha(off ? 0.4f : 1f);
+            row.setAlpha(1f);
         };
         row.setOnFocusChangeListener((v, has) -> show.run());
         refreshers.add(show);
@@ -137,11 +130,6 @@ public final class Options extends Activity {
         int n = c.values.length;
         cfg.set(c.key, c.values[((i + by) % n + n) % n]);
         refresh();
-        if (c == Config.LOCK && "on".equals(cfg.get(c))) {
-            Toast.makeText(this, "Optionen und Einstellungen sind jetzt auf der Startseite ausgeblendet. "
-                    + "Menütaste \u2630 " + Home.UNLOCK_MS / 1000 + " Sekunden gedrückt halten, um hierher zurückzukehren.",
-                    Toast.LENGTH_LONG).show();
-        }
         return true;
     }
 

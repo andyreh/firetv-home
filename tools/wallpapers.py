@@ -2,7 +2,7 @@
 """Lädt die freien Hintergrundbilder aus tools/wallpapers.json von Wikimedia Commons und
 macht daraus 1920x1080-JPEGs für den Launcher.
 
-    python3 tools/wallpapers.py                # alle 46 Bilder nach wallpapers/out/
+    python3 tools/wallpapers.py                # alle 156 Bilder nach wallpapers/out/
     python3 tools/wallpapers.py --theme weltall
     python3 tools/wallpapers.py --limit 3 --out /tmp/test
 

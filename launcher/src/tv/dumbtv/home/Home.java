@@ -95,12 +95,8 @@ public final class Home extends Activity {
     };
     private Row apps, inputs, used;
     private TextView heroTitle, heroSub;
-    private Ambient ambient;
     private String lastUsedId;
     private Map<String, Long> lastUsed = new HashMap<>();
-    private final Runnable idle = () -> {
-        if (resumed && this.moving == null && ambient != null) ambient.show();
-    };
     private Map<String, Long> recent = new HashMap<>();
     private Tile moving;
     private String wallKey;
@@ -192,11 +188,11 @@ public final class Home extends Activity {
 
         /** Whichever container currently holds the tiles, following Options › Layout. */
         ViewGroup tiles() {
-            return "grid".equals(cfg.get(Config.LAYOUT)) ? grid : strip;
+            return false ? grid : strip;
         }
 
         void setVisible(boolean on) {
-            boolean gridMode = "grid".equals(cfg.get(Config.LAYOUT));
+            boolean gridMode = false;
             // The two home rows carry no heading; only the inputs row does.
             title.setVisibility(on && Catalog.INPUTS.equals(kind) ? View.VISIBLE : View.GONE);
             scroll.setVisibility(on && !gridMode ? View.VISIBLE : View.GONE);
@@ -247,7 +243,7 @@ public final class Home extends Activity {
         int fit = getResources().getDisplayMetrics().widthPixels / (cardSize()[0] + dp(18)) + 1;
         for (Item it : homeApps()) {
             if (fit-- <= 0) break;
-            Catalog.art(getPackageManager(), it, "afterglow".equals(cfg.get(Config.TILE_STYLE)));
+            Catalog.art(getPackageManager(), it, false);
             it.artRequested = true;
         }
     }
@@ -262,7 +258,6 @@ public final class Home extends Activity {
         if (cfg.version() != applied) apply();
         else background();
         refreshRecent();
-        armIdle();
         realign();
         startDrift();
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
@@ -292,7 +287,6 @@ public final class Home extends Activity {
     protected void onPause() {
         super.onPause();
         resumed = false;
-        ui.removeCallbacks(idle);
         stopDrift();
         ConnectivityManager cm = (ConnectivityManager) getSystemService(Context.CONNECTIVITY_SERVICE);
         if (cm != null) {
@@ -302,7 +296,6 @@ public final class Home extends Activity {
                 // it was never registered
             }
         }
-        if (ambient != null) ambient.hide();
         stopColorAnimation();
         targetColor = 0;
         unregisterReceiver(time);
@@ -315,7 +308,6 @@ public final class Home extends Activity {
         if (tv != null) tv.unregisterCallback(inputWatch);
         io.shutdownNow();
         colorIo.shutdownNow();
-        if (ambient != null) ambient.close();
         super.onDestroy();
     }
 
@@ -348,36 +340,8 @@ public final class Home extends Activity {
         focusFirst();
     }
 
-    /** Idle mode starts after Home › ambient minutes without a key (home.conf ambient=off|1|3|5|10). */
-    private void armIdle() {
-        ui.removeCallbacks(idle);
-        String v = cfg.get("ambient", "3");
-        if (!resumed || "off".equals(v)) return;
-        int minutes;
-        try {
-            minutes = Integer.parseInt(v);
-        } catch (NumberFormatException e) {
-            minutes = 3;
-        }
-        ui.postDelayed(idle, Math.max(1, minutes) * 60_000L);
-    }
-
-    @Override
-    public void onUserInteraction() {
-        super.onUserInteraction();
-        if (ambient == null || !ambient.showing()) armIdle();
-    }
-
     @Override
     public boolean dispatchKeyEvent(KeyEvent e) {
-        if (ambient != null && ambient.showing()) {
-            // The key that wakes the screen does nothing else.
-            if (e.getAction() == KeyEvent.ACTION_DOWN) {
-                ambient.hide();
-                armIdle();
-            }
-            return true;
-        }
         if (moving == null) return super.dispatchKeyEvent(e);
         if (e.getAction() == KeyEvent.ACTION_DOWN) {
             switch (e.getKeyCode()) {
@@ -709,7 +673,6 @@ public final class Home extends Activity {
         cp.rightMargin = dp(56);
         cp.bottomMargin = dp(26);
         root.addView(caption, cp);
-        ambient = new Ambient(this, cfg, root);
         return root;
     }
 
@@ -779,7 +742,7 @@ public final class Home extends Activity {
     }
 
     private boolean locked() {
-        return "on".equals(cfg.get(Config.LOCK));
+        return false;
     }
 
     private TextView chip(String label, View.OnClickListener click) {
@@ -814,7 +777,7 @@ public final class Home extends Activity {
             Ui.focusStyle(c, accent, 0x66000000, dp(18));
             c.setVisibility(locked() ? View.GONE : View.VISIBLE);
         }
-        meter.setVisibility("on".equals(cfg.get(Config.MEMORY)) ? View.VISIBLE : View.GONE);
+        meter.setVisibility(View.GONE);
         meter.setAccent(accent);
         render(used);
         render(apps);
@@ -965,18 +928,13 @@ public final class Home extends Activity {
                                 : "Nichts weiter freizugeben", Toast.LENGTH_LONG).show();
                     }, 1500);
                 })
-                .setNeutralButton("Ruhebildschirm", (d, w) -> {
-                    if (ambient != null && !ambient.show()) {
-                        Toast.makeText(this, "Keine Hintergrundbilder gefunden", Toast.LENGTH_SHORT).show();
-                    }
-                })
                 .setNegativeButton("Schließen", null)
                 .show();
     }
 
     /** The last-used times to sort {@code kind} by, or null when it keeps the user's order. */
     private Map<String, Long> recentFor(String kind) {
-        return Catalog.APPS.equals(kind) && "recent".equals(cfg.get(Config.ORDER)) ? recent : null;
+        return null;
     }
 
     /** With App order › Recently used, re-sorts the apps row on the way back home. */
@@ -998,12 +956,12 @@ public final class Home extends Activity {
         View focused = getCurrentFocus();
         String keep = focused instanceof Tile && ((Tile) focused).kind.equals(row.kind)
                 ? ((Tile) focused).item.id : null;
-        boolean gridMode = "grid".equals(cfg.get(Config.LAYOUT));
+        boolean gridMode = false;
         ViewGroup target = gridMode ? row.grid : row.strip;
         row.strip.removeAllViews();
         row.grid.removeAllViews();
 
-        boolean enabled = !Catalog.INPUTS.equals(row.kind) || "on".equals(cfg.get(Config.INPUTS));
+        boolean enabled = !Catalog.INPUTS.equals(row.kind);
         List<Item> shown = Catalog.USED.equals(row.kind) ? homeRow(0)
                 : Catalog.APPS.equals(row.kind) ? homeRow(1)
                 : enabled ? Catalog.visible(cfg, row.kind, row.all, recentFor(row.kind))
@@ -1015,7 +973,7 @@ public final class Home extends Activity {
             w = (getResources().getDisplayMetrics().widthPixels - dp(112) - 6 * dp(18)) / 6;
             h = w * 9 / 16;
         }
-        String labels = cfg.get(Config.LABELS);
+        String labels = "never";
         int accent = cfg.accent();
         int index = 0, restore = -1;
         for (Item it : shown) {
@@ -1050,7 +1008,7 @@ public final class Home extends Activity {
             if (it.id.equals(keep)) restore = index;
             index++;
             if (!Catalog.INPUTS.equals(row.kind) && (!it.artRequested
-                    || "afterglow".equals(cfg.get(Config.TILE_STYLE)) && it.icon == null)) loadArt(it);
+                    || false && it.icon == null)) loadArt(it);
         }
         row.setVisible(!shown.isEmpty());
         if (shown.isEmpty()) {
@@ -1071,7 +1029,7 @@ public final class Home extends Activity {
 
     private void loadArt(Item it) {
         it.artRequested = true;
-        boolean cornerIcon = "afterglow".equals(cfg.get(Config.TILE_STYLE));
+        boolean cornerIcon = false;
         io.execute(() -> {
             Catalog.art(getPackageManager(), it, cornerIcon);
             ui.post(() -> {

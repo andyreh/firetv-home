@@ -21,9 +21,9 @@ einchecken** und aufbewahren: Updates müssen mit demselben Schlüssel signiert 
 | `Home` | Die Startseite: Kopfzeile (Uhr, Datum, VPN, Knöpfe), Namenszeile, zwei App-Reihen, Hintergrund, Zoom |
 | `Tile` | Eine Kachel: Banner oder Icon, Fokus mit Skalierung und Schatten |
 | `AllApps` | Raster aller Apps, Langdruck für „Startseite“ |
-| `Ambient` | Ruhebildschirm: Überblendung, Drift, Uhr, Beschreibung |
 | `Quick` | Daten für das Schnellmenü und „Speicher freigeben“ |
 | `RefreshButton` | Der Kreispfeil-Knopf der Kopfzeile |
+| `Gallery` | Bilderverwaltung: Raster aller Hintergrundbilder, OK löscht nach Rückfrage |
 | `Options` | Die Einstellungsseite (jede Einstellung eine Zeile) |
 | `Config` | Alle Einstellungen, Bilderliste mit Tageszeit und Thema, Beschreibungen, Sichern |
 | `Catalog`, `Item`, `Recent` | Installierte Apps und ihre Reihenfolge |

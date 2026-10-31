@@ -36,7 +36,7 @@ Steht dort `unauthorized`, bestätige am TV „USB-Debugging zulassen?“ (mit H
 
 ```sh
 pip install pillow
-python3 tools/wallpapers.py                    # optional: 46 freie Bilder nach wallpapers/out/
+python3 tools/wallpapers.py                    # optional: 156 freie Bilder nach wallpapers/out/
 cp config/home.conf.example config/home.conf   # dann home.apps und Optionen anpassen
 ```
 

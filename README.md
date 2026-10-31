@@ -1,14 +1,14 @@
 # firetv-home
 
 Ein eigener Startbildschirm für den **Amazon Fire TV** im Apple-TV-Stil: zwei Reihen mit zwölf selbst
-gewählten Apps, große Hintergrundbilder, ein ruhiger Ruhebildschirm. Ohne Werbung, ohne Empfehlungen,
+gewählten Apps und große Hintergrundbilder. Ohne Werbung, ohne Empfehlungen,
 ohne Internetzugang.
 
 ![Startbildschirm](docs/assets/home.jpg)
 
 > **In short (English):** A custom, ad-free home screen for Fire TV (Fire OS 6/7/8, tested on a Fire TV
 > Stick 4K Max, Fire OS 8.1.8.5): 12 pinned apps in two rows, wallpaper themes with captions, a slow
-> zoom, an idle slideshow, a quick menu and a backup of all settings. About 70 KB, plain Java, no
+> zoom, a quick menu and a backup of all settings. About 70 KB, plain Java, no
 > libraries, no internet permission. Amazon's launcher stays installed as a fallback. The UI is in
 > German. Based on [dumbtv home](https://github.com/humblemuzzu/dumbtv) (MIT).
 
@@ -17,10 +17,10 @@ ohne Internetzugang.
 | | |
 |---|---|
 | **12 Apps in zwei Reihen** | Du wählst sie selbst (Langdruck auf eine App, „Alle Apps“ oder Optionen). Alle anderen Apps sind unter „Alle Apps“ erreichbar. |
-| **Hintergrundbilder** | Nach Tageszeit oder Thema (Natur, Weltall, Tiere, Motorsport & Autos, Kunst), mit kurzer Motivbeschreibung unten rechts, einem Wechsel-Knopf (Kreispfeil) und langsamem Zoom. |
-| **Ruhebildschirm** | Nach 3 Minuten ohne Taste laufen die Bilder überblendet mit großer Uhr. Eine Taste beendet ihn. |
+| **Hintergrundbilder** | Nach Tageszeit oder Thema (Natur, Weltall, Tiere, Motorsport & Autos, Städte & Architektur, Kunst), mit kurzer Motivbeschreibung unten rechts, einem Wechsel-Knopf (Kreispfeil) und langsamem Zoom. |
 | **Schnellmenü** | Netzwerk, freier Arbeitsspeicher und Speicherplatz, Laufzeit und „Speicher freigeben“ (beendet Hintergrund-Apps). |
 | **VPN-Anzeige** | „● VPN aktiv“ neben dem Datum, solange ein VPN verbunden ist. |
+| **Bilder verwalten** | Am TV unter Optionen alle Bilder ansehen und einzelne löschen; am Rechner `tools/gallery.py` als Übersichtsseite. |
 | **Einstellungen sichern** | Layout, App-Liste und Look in eine Datei und zurück. |
 | **Datenschutz** | Keine Internetberechtigung, kein Tracking, keine Konten. Die Berechtigungen stehen in [docs/FEATURES.md](docs/FEATURES.md). |
 | **Rückweg** | Amazons Startseite bleibt installiert: lange auf die Home-Taste drücken oder `scripts/switch-launcher.sh amazon`. |
@@ -33,7 +33,7 @@ auf dem TV aktiviertes ADB-Debugging. Ausführlich in [docs/INSTALL.md](docs/INS
 ```sh
 adb connect <tv-ip>:5555                       # am TV „Zulassen“ bestätigen
 pip install pillow                             # nur für die Bilder
-python3 tools/wallpapers.py                    # 46 freie Hintergrundbilder laden (optional)
+python3 tools/wallpapers.py                    # 156 freie Hintergrundbilder laden (optional)
 cp config/home.conf.example config/home.conf   # Apps und Optionen anpassen
 scripts/install.sh -s <tv-ip>:5555             # bauen, installieren, Bilder und Konfiguration auflegen, Home-Taste übernehmen
 ```
@@ -48,9 +48,9 @@ scripts/switch-launcher.sh -s <tv-ip>:5555 amazon
 
 ```
 launcher/    Android-Projekt ohne Gradle (Manifest, Ressourcen, Java), build.sh
-scripts/     install.sh, switch-launcher.sh, debloat.sh, restore-packages.sh
+scripts/     install.sh, switch-launcher.sh, remove-wallpaper.sh, debloat.sh, restore-packages.sh
 config/      home.conf.example, captions.txt (Motivbeschreibungen)
-tools/       wallpapers.py + wallpapers.json (freie Bilder von Wikimedia Commons)
+tools/       wallpapers.py + wallpapers.json (freie Bilder), gallery.py (Übersichtsseite)
 data/        packages-disable.txt (Amazon-Pakete, die ich deaktiviert habe), never-disable.txt
 docs/        INSTALL, FEATURES, FIRE-OS (Besonderheiten und Grenzen), DEVELOPMENT
 ```

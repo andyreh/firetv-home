@@ -11,7 +11,6 @@ keine Internetberechtigung, Home-Taste per Bedienungshilfe-Dienst („Guard“).
 
 - Startseite mit genau 12 selbst gewählten Apps in zwei Reihen à 6 (`home.apps`), „Alle Apps“-Seite
 - Hintergrund: Bildthemen, Tageszeit, Motivbeschreibung, Wechsel-Knopf, langsamer Zoom
-- Ruhebildschirm mit Überblendung und Uhr (`Ambient`)
 - Schnellmenü mit Netzwerk-, Speicher- und Laufzeitanzeige und „Speicher freigeben“ (`Quick`)
 - VPN-Anzeige, Einstellungen sichern und wiederherstellen
 - Fixierte Kopfzeile, große Namenszeile, weicher Fokus mit Schatten

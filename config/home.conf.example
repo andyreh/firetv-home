@@ -3,24 +3,16 @@
 # Spätere Änderungen am TV (Optionen) werden dadurch nicht überschrieben.
 # Alle Schlüssel: docs/FEATURES.md
 
-# --- Hintergrund
-background=image
+# --- Hintergrund (immer ein Bild aus dem Ordner wallpapers/)
 dim=40
 # off | visit | hourly | daily | daytime  (daytime: Dateinamen mit morning/day/evening/night)
 rotate=daytime
-# all | natur | weltall | tier | auto | kunst
+# all | natur | weltall | tier | auto | stadt | kunst
 theme=all
 # on | off: sehr langsamer Zoom des Hintergrunds
 drift=on
-
-# --- Aussehen
-tiles=medium
-tile_style=original
-labels=never
-inputs=off
-
-# --- Ruhebildschirm nach N Minuten ohne Tastendruck: off | 1 | 3 | 5 | 10
-ambient=3
+# Fokusfarbe der Knöpfe oben: white blue cyan green amber red pink violet oder #RRGGBB
+accent=blue
 
 # --- Startseite: genau die Apps (Paketnamen), die in zwei Reihen à 6 Kacheln erscheinen, max. 12.
 # Paketnamen anzeigen: adb shell pm list packages -3

@@ -84,7 +84,7 @@ final class Config {
     static final Choice SWITCH = new Choice("switch", "Eingänge öffnen mit", "auto",
             new String[] {"auto", "tv", "home"},
             new String[] {"Automatisch", "App des Fernsehers", "dumbtv home"});
-    static final Choice BACKGROUND = new Choice("background", "Hintergrund", "black",
+    static final Choice BACKGROUND = new Choice("background", "Hintergrund", "image",
             new String[] {"black", "graphite", "midnight", "image", "adaptive", "adaptive-tint"},
             new String[] {"Schwarz", "Graphit", "Mitternacht", "Bilddatei", "Adaptiv (Farbe)", "Adaptiv (Bildton)"});
     static final Choice DIM = new Choice("dim", "Bild abdunkeln", "40",
@@ -105,16 +105,17 @@ final class Config {
 
     static final Choice TILE_STYLE = new Choice("tile_style", "Kachelstil", "original",
             new String[] {"original", "afterglow"}, new String[] {"Original", "Afterglow"});
-    /** Which pictures the wallpapers and idle mode use; a picture's name carries its theme word. */
+    /** Which pictures the wallpapers use; a picture's name carries its theme word. */
     static final Choice THEME = new Choice("theme", "Bildthema", "all",
-            new String[] {"all", "natur", "weltall", "tier", "auto", "kunst"},
-            new String[] {"Alle", "Natur", "Weltall", "Tiere", "Motorsport & Autos", "Kunst"});
+            new String[] {"all", "natur", "weltall", "tier", "auto", "stadt", "kunst"},
+            new String[] {"Alle", "Natur", "Weltall", "Tiere", "Motorsport & Autos", "Städte & Architektur", "Kunst"});
 
     /** A slow zoom of the wallpaper behind the home screen. */
     static final Choice DRIFT = new Choice("drift", "Bewegter Hintergrund", "on",
             new String[] {"on", "off"}, new String[] {"An", "Aus"});
 
-    static final Choice[] CHOICES = {ACCENT, TILES, LAYOUT, ORDER, LABELS, CLOCK, MEMORY, INPUTS, SWITCH, BACKGROUND, DIM, ROTATE, THEME, DRIFT, LOCK, TILE_STYLE};
+    /** What the options screen lists. The other choices below are fixed by this launcher's design and are no longer offered. */
+    static final Choice[] CHOICES = {ACCENT, DIM, ROTATE, THEME, DRIFT};
 
     /** Folder of wallpapers, next to home.conf, that Background › Image file rotates through. */
     static final String WALLPAPERS = "wallpapers";
@@ -361,7 +362,8 @@ final class Config {
         return tagged ? fit : null;
     }
 
-    List<File> wallpapers() {
+    /** Every picture in the wallpapers folders, by name; the gallery lists and deletes from this. */
+    List<File> allWallpapers() {
         List<File> out = new ArrayList<>();
         addPictures(new File(dir, WALLPAPERS), out);
         if (shared != null) addPictures(new File(shared, WALLPAPERS), out);
@@ -372,6 +374,12 @@ final class Config {
                 return byName != 0 ? byName : a.getPath().compareTo(b.getPath());
             }
         });
+        return out;
+    }
+
+    /** The pictures of the chosen theme; all of them when the theme has none. */
+    List<File> wallpapers() {
+        List<File> out = allWallpapers();
         String theme = get(THEME);
         if (!"all".equals(theme)) {
             List<File> only = new ArrayList<>();
