@@ -53,3 +53,19 @@ Eine automatische Testsuite gibt es nicht. Die kleinen Tests des ursprünglichen
 1. In `Config` ein `Choice` anlegen und in `CHOICES` eintragen: Sie erscheint von selbst in den Optionen.
 2. Wert im Code mit `cfg.get(Config.MEINE)` lesen.
 3. In `docs/FEATURES.md` dokumentieren.
+
+## Abgeschalteter Code
+
+Aus dem ursprünglichen dumbtv home stammen noch Teile, die dieser Launcher nicht mehr anbietet, die aber im
+Quelltext stehen: die Rasteransicht (`Grid`), die Eingänge-Reihe samt `Input`, der Kachelstil „Afterglow“
+(`AfterglowTile`, `BrandColors`), die Speicheranzeige (`Meter`) und die Kindersicherung. `Home` schaltet sie fest
+ab (z. B. `false` statt `cfg.get(Config.LAYOUT)`), und `Config.CHOICES` listet nur noch die Einstellungen, die
+in den Optionen erscheinen. Wer sie ganz entfernen will: die Verweise in `Home`, `Tile` und `Options` löschen,
+dann die Klassen. Danach neu bauen und auf dem Gerät prüfen.
+
+## Stand
+
+Zuletzt auf einem Fire TV Stick 4K Max (Fire OS 8.1.8.5) geprüft: Home-Taste, zwei Reihen mit je 6 Apps,
+„Alle Apps“, Wechsel-Knopf, Schnellmenü, VPN-Anzeige und der langsame Zoom. Amazons Bildschirmschoner greift nach
+5 Minuten Leerlauf auch über diesen Launcher. Nicht auf dem Gerät ausprobiert: Bilder am TV löschen und
+„Einstellungen wiederherstellen“.
